@@ -106,14 +106,14 @@ The following example displays the output for an ONTAP LUN with two Active/Optim
 ====
 ----
 # multipath -ll
-3600a09803831347657244e527766394e dm-5 NETAPP,LUN C-Mode
-size=80G features='3 queue_if_no_path pg_init_retries 50' hwhandler='1 alua' wp=rw
-|-+- policy='service-time 0' prio=50 status=active
-| |- 3:0:3:0    sdd  8:48    active ready running
-| |- 3:0:4:0    sdx  65:112  active ready running
-`-+- policy='service-time 0' prio=10 status=enabled
-  |- 14:0:2:0   sdfk 130:96  active ready running
-  `- 14:0:5:0   sdgz 132:240 active ready running
+3600a09803831397a512b596a704a7448 dm-40 NETAPP,LUN C-Mode
+size=5.0G features='3 queue_if_no_path pg_init_retries 50' hwhandler='1 alua' wp=rw
+`-+- policy='service-time 0' prio=50 status=active
+  |- 12:0:0:38 sdek 128:192 active ready running
+  |- 13:0:0:38 sdep 129:16  active ready running
+  |- 14:0:0:38 sdfb 129:208 active ready running
+  `- 11:0:0:38 sdfc 129:224 active ready running
+
 ----
 ====
 --

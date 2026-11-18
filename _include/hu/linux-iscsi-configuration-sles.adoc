@@ -15,7 +15,7 @@ rpm -qa | grep open-iscsi
 You should see an output similar to the following example:
 +
 ----
-open-iscsi-2.1.11-160000.2.2.x86_64
+open-iscsi-2.1.12-160100.2.1.x86_64
 ----
 
 . Verify the iSCSI initiator node name, which is located in the `/etc/iscsi/initiatorname.iscsi` file:
@@ -59,19 +59,21 @@ $systemctl status iscsid
 ====
 ----
 ● iscsid.service - Open-iSCSI
-     Loaded: loaded (/usr/lib/systemd/system/iscsid.service; enabled; preset: disabled)
-     Active: active (running) since Tue 2025-12-02 11:36:21 EST; 2 weeks 1 day ago
+     Loaded: loaded (/usr/lib/systemd/system/iscsid.service; disabled; preset: disabled)
+     Active: active (running) since Tue 2026-11-03 01:17:30 EST; 23h ago
+ Invocation: d503972145084d42b343f43a570979d5
 TriggeredBy: ● iscsid.socket
        Docs: man:iscsid(8)
              man:iscsiuio(8)
-             man:iscsiadm(8)
-   Main PID: 2263 (iscsid)
+             man:isc
+siadm(8)
+   Main PID: 5730 (iscsid)
      Status: "Ready to process requests"
-      Tasks: 1 (limit: 816061)
-     Memory: 18.5M
-        CPU: 14.480s
+      Tasks: 1
+        CPU: 291ms
      CGroup: /system.slice/iscsid.service
-             └─2263 /usr/sbin/iscsid -f -d2
+             └─5730 /sbin/iscsid -f
+
 ----
 ====
 
