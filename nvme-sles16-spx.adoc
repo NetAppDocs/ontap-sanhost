@@ -43,7 +43,7 @@ uname -r
 Example SUSE Linux Enterprise Server kernel version:
 +
 ----
-6.12.0-160100.8-default 
+6.12.0-160100.9-default 
 ----
 
 . Install the `nvme-cli` package:
@@ -1167,19 +1167,22 @@ cat /etc/tlshd.conf
 loglevel=0
 tls=0
 nl=0
-
 [authenticate]
-#keyrings= <keyring>;<keyring>;<keyring>
-
+keyrings=.nvme
 [authenticate.client]
 #x509.truststore= <pathname>
+#x509.crl= <pathname>
 #x509.certificate= <pathname>
 #x509.private_key= <pathname>
-
+#x509.pq.certificate= <pathname>
+#x509.pq.private_key= <pathname>
 [authenticate.server]
 #x509.truststore= <pathname>
+#x509.crl= <pathname>
 #x509.certificate= <pathname>
 #x509.private_key= <pathname>
+#x509.pq.certificate= <pathname>
+#x509.pq.private_key= <pathname>
 ----
 ====
 
@@ -1323,7 +1326,7 @@ nvme-subsys0 - NQN=nqn.1992-08.com.netapp:sn.9927e165694211f0b4f4d039eab31e9d:su
 # nvme tls --export --keyfile /etc/nvme/tls-keys
 ----
 
-. Add the target, and verify the TLS connection to the specified ONTAP subsystem:
+. Verify the TLS connection to the specified ONTAP subsystem:
 +
 [source,cli]
 ----
