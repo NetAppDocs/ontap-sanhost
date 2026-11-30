@@ -456,10 +456,10 @@ include::_include/nvme/ctrl-loss-tmo-default-off.adoc[]
 Changes to iopolicy for OL 9.x releases:
 
 * Beginning with OL 9.7, the default iopolicy is `queue-depth`.
-* In OL 9.6, `round-robin` is the default iopolicy, but queue-depth is available as a configurable option.
+* In OL 9.6, `round-robin` is the default iopolicy, but `queue-depth` is available as a configurable option.
 * Prior to OL 9.6, `round-robin` is the only supported NVMe-oF iopolicy.
 
-If you are using OL 9.6 and want to change the iopolicy to queue-depth, modify the udev rules file as follows:
+If you are using OL 9.6 and want to change the iopolicy to `queue-depth`, modify the udev rules file as follows:
 
 .Steps
 
@@ -485,7 +485,7 @@ ACTION=="add", SUBSYSTEM=="nvme-subsystem", ATTR{subsystype}=="nvm",
 ATTR{model}=="NetApp ONTAP Controller", ATTR{iopolicy}="round-robin" 
 ----
 
-. Modify the rule so that `round-robin` becomes `queue-depth`::
+. Modify the rule so that `round-robin` becomes `queue-depth`:
 +
 [source,cli]
 ----
@@ -511,7 +511,7 @@ cat /sys/class/nvme-subsystem/<subsystem>/iopolicy
 You should see the following output:
 +
 ----
-queue-depth
+queue-depth.
 ----
 
 NOTE: The new iopolicy applies automatically to matching NetApp ONTAP Controller devices. No reboot is required.
