@@ -453,13 +453,13 @@ include::_include/nvme/ctrl-loss-tmo-default-off.adoc[]
 
 == Step 4: Optionally, modify the iopolicy in the udev rules
 
-Changes to iopolicy for OL 9.x releases:
+Changes to iopolicy for Oracle Linux 9.x releases:
 
-* Beginning with OL 9.7, the default iopolicy is `queue-depth`.
-* In OL 9.6, `round-robin` is the default iopolicy, but `queue-depth` is available as a configurable option.
-* Prior to OL 9.6, `round-robin` is the only supported NVMe-oF iopolicy.
+* Beginning with Oracle Linux 9.7, the default iopolicy is `queue-depth`.
+* In Oracle Linux 9.6, `round-robin` is the default iopolicy, but `queue-depth` is available as a configurable option.
+* For Oracle Linux 9.6 and earlier, `round-robin` is the only supported NVMe-oF iopolicy.
 
-If you are using OL 9.6 and want to change the iopolicy to `queue-depth`, modify the udev rules file as follows:
+If you are using Oracle Linux 9.6 and want to change the iopolicy to `queue-depth`, modify the udev rules file as follows:
 
 .Steps
 
@@ -501,7 +501,7 @@ udevadm control --reload
 udevadm trigger --subsystem-match=nvme-subsystem
 ----
 
-. Verify the current iopolicy for your subsystem.
+. Verify the current iopolicy for your subsystem:
 +
 [source,cli]
 ----
