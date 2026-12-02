@@ -457,7 +457,7 @@ Changes to iopolicy for Oracle Linux 9.x releases:
 
 * Beginning with Oracle Linux 9.7, the default iopolicy is `queue-depth`.
 * In Oracle Linux 9.6, `round-robin` is the default iopolicy, but `queue-depth` is available as a configurable option.
-* For Oracle Linux 9.6 and earlier, `round-robin` is the only supported NVMe-oF iopolicy.
+* For Oracle Linux 9.5 and earlier, `round-robin` is the only supported NVMe-oF iopolicy.
 
 If you are using Oracle Linux 9.6 and want to change the iopolicy to `queue-depth`, modify the udev rules file as follows:
 
