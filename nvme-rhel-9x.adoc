@@ -526,13 +526,15 @@ ACTION=="add", SUBSYSTEM=="nvme-subsystem", ATTR{subsystype}=="nvm", ATTR{model}
 [role="tabbed-block"]
 =====
 .RHEL 9.7 and later
-Change `queue-depth` to `round-robin`:
 ----
+Change `queue-depth` to `round-robin`:
+
 ACTION=="add", SUBSYSTEM=="nvme-subsystem", ATTR{subsystype}=="nvm", ATTR{model}=="NetApp ONTAP Controller", ATTR{iopolicy}="round-robin"
 ----
 .RHEL 9.6
-Change `round-robin` to `queue-depth`:
 ----
+Change `round-robin` to `queue-depth`:
+
 ACTION=="add", SUBSYSTEM=="nvme-subsystem", ATTR{subsystype}=="nvm", ATTR{model}=="NetApp ONTAP Controller", ATTR{iopolicy}="queue-depth"
 ----
 =====
@@ -658,19 +660,18 @@ You should see the following output:
 [role="tabbed-block"]
 =====
 .RHEL 9.7 and later
-[%collapsible]
-====
+----
 round-robin
 
 round-robin
-====
+----
 .RHEL 9.6
 [%collapsible]
-====
+----
 queue-depth
 
 queue-depth
-====
+----
 =====
 
 . Verify that the namespaces are created and correctly discovered on the host:
