@@ -14,7 +14,7 @@ rpm -qa | grep iscsi-initiator-utils
 You should see an output similar to the following example:
 +
 ----
-iscsi-initiator-utils-6.2.1.11-0.git4b3e853.el9.x86_64
+iscsi-initiator-utils-6.2.1.11-4.git4b3e853.el9.x86_64
 ----
 
 . Verify the iSCSI initiator node name, which is located in the `/etc/iscsi/initiatorname.iscsi` file:
@@ -58,20 +58,20 @@ $systemctl status iscsid
 [%collapsible]
 ====
 ----
-● iscsid.service - Open-iSCSI
+iscsid.service - Open-iSCSI
      Loaded: loaded (/usr/lib/systemd/system/iscsid.service; enabled; preset: disabled)
-     Active: active (running) Tue 2026-05-12 06:29:55 EDT; 2 weeks 1 day ago
+     Active: active (running) since Fri 2026-10-30 23:32:54 IST; 3 days ago
 TriggeredBy: ● iscsid.socket
        Docs: man:iscsid(8)
              man:iscsiuio(8)
              man:iscsiadm(8)
-   Main PID: 2021 (iscsid)
+   Main PID: 2575 (iscsid)
      Status: "Ready to process requests"
-      Tasks: 1 (limit: 816061)
-     Memory: 18.5M
-        CPU: 14.480s
+      Tasks: 1 (limit: 817305)
+     Memory: 13.0M (peak: 21.0M)
+        CPU: 17.225s
      CGroup: /system.slice/iscsid.service
-             └─2021 /usr/sbin/iscsid -f -d2
+             └─2575 /usr/sbin/iscsid -f
 ----
 ====
 
