@@ -511,16 +511,14 @@ vi /usr/lib/udev/rules.d/71-nvmf-netapp.rules
 [role="tabbed-block"]
 =====
 .RHEL 9.7 and later
-[%collapsible]
-====
+----
 ACTION=="add", SUBSYSTEM=="nvme-subsystem", ATTR{subsystype}=="nvm",
 ATTR{model}=="NetApp ONTAP Controller", ATTR{iopolicy}="queue-depth"
-====
+----
 .RHEL 9.6
-[%collapsible]
-====
+----
 ACTION=="add", SUBSYSTEM=="nvme-subsystem", ATTR{subsystype}=="nvm", ATTR{model}=="NetApp ONTAP Controller", ATTR{iopolicy}="round-robin"
-====
+----
 =====
 
 . Modify the rule:
