@@ -526,19 +526,15 @@ ACTION=="add", SUBSYSTEM=="nvme-subsystem", ATTR{subsystype}=="nvm", ATTR{model}
 [role="tabbed-block"]
 =====
 .RHEL 9.7 and later
-[%collapsible]
-====
 Change `queue-depth` to `round-robin`:
-
+----
 ACTION=="add", SUBSYSTEM=="nvme-subsystem", ATTR{subsystype}=="nvm", ATTR{model}=="NetApp ONTAP Controller", ATTR{iopolicy}="round-robin"
-====
+----
 .RHEL 9.6
-[%collapsible]
-====
 Change `round-robin` to `queue-depth`:
-
+----
 ACTION=="add", SUBSYSTEM=="nvme-subsystem", ATTR{subsystype}=="nvm", ATTR{model}=="NetApp ONTAP Controller", ATTR{iopolicy}="queue-depth"
-====
+----
 =====
 
 . Reload the udev rules and apply the changes:
