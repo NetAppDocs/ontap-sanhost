@@ -14,7 +14,7 @@ rpm -qa | grep iscsi-initiator-utils
 You should see an output similar to the following example:
 +
 ----
-iscsi-initiator-utils-6.2.1.11-0.git4b3e853.el10.x86_64
+iscsi-initiator-utils-6.2.1.11-4.git4b3e853.el10.x86_64
 ----
 
 . Verify the iSCSI initiator node name, which is located in the `/etc/iscsi/initiatorname.iscsi` file:
@@ -87,10 +87,10 @@ $iscsiadm --mode discovery --op update --type sendtargets --portal <target_IP>
 ====
 ----
 iscsiadm --mode discovery --op update --type sendtargets --portal 192.168.20.28
-192.168.20.28:3260,1063 iqn.1992-08.com.netapp:sn.08818e1f130811f1b8b4d039eac0cc5b:vs.15
-192.168.20.29:3260,1061 iqn.1992-08.com.netapp:sn.08818e1f130811f1b8b4d039eac0cc5b:vs.15
-192.168.21.29:3260,1059 iqn.1992-08.com.netapp:sn.08818e1f130811f1b8b4d039eac0cc5b:vs.15
-192.168.21.28:3260,1057 iqn.1992-08.com.netapp:sn.08818e1f130811f1b8b4d039eac0cc5b:vs.15
+192.168.20.28:3260,1057 iqn.1992-08.com.netapp:sn.6d2b8085c6f611f1a331d039eac0cc5b:vs.29
+192.168.20.29:3260,1059 iqn.1992-08.com.netapp:sn.6d2b8085c6f611f1a331d039eac0cc5b:vs.29
+192.168.21.29:3260,1063 iqn.1992-08.com.netapp:sn.6d2b8085c6f611f1a331d039eac0cc5b:vs.29
+192.168.21.28:3260,1061 iqn.1992-08.com.netapp:sn.6d2b8085c6f611f1a331d039eac0cc5b:vs.29
 ----
 ====
 
@@ -112,7 +112,7 @@ Replace `<target_name>` with the target name that you want to log in to automati
 +
 [source,cli]
 ----
-iscsiadm --mode node -T iqn.1992-08.com.netapp:sn.08818e1f130811f1b8b4d039eac0cc5b:vs.15 -p 192.168.20.28:3260 -o update -n node.startup -v automatic
+iscsiadm --mode node -T iqn.1992-08.com.netapp:sn.6d2b8085c6f611f1a331d039eac0cc5b:vs.29 -p 192.168.20.28:3260 -o update -n node.startup -v automatic
 ----
 . Verify the iSCSI sessions:
 +
@@ -126,9 +126,9 @@ $iscsiadm --mode session
 ====
 ----
 iscsiadm --mode session
-tcp: [1] 192.168.20.28:3260,1063 iqn.1992-08.com.netapp:sn.08818e1f130811f1b8b4d039eac0cc5b:vs.15 (non-flash)
-tcp: [2] 192.168.20.29:3260,1061 iqn.1992-08.com.netapp:sn.08818e1f130811f1b8b4d039eac0cc5b:vs.15 (non-flash)
-tcp: [3] 192.168.21.28:3260,1057 iqn.1992-08.com.netapp:sn.08818e1f130811f1b8b4d039eac0cc5b:vs.15 (non-flash)
-tcp: [4] 192.168.21.29:3260,1059 iqn.1992-08.com.netapp:sn.08818e1f130811f1b8b4d039eac0cc5b:vs.15 (non-flash)
+tcp: [1] 192.168.20.29:3260,1059 iqn.1992-08.com.netapp:sn.6d2b8085c6f611f1a331d039eac0cc5b:vs.29 (non-flash)
+tcp: [2] 192.168.20.28:3260,1057 iqn.1992-08.com.netapp:sn.6d2b8085c6f611f1a331d039eac0cc5b:vs.29 (non-flash)
+tcp: [3] 192.168.21.28:3260,1061 iqn.1992-08.com.netapp:sn.6d2b8085c6f611f1a331d039eac0cc5b:vs.29 (non-flash)
+tcp: [4] 192.168.21.29:3260,1063 iqn.1992-08.com.netapp:sn.6d2b8085c6f611f1a331d039eac0cc5b:vs.29 (non-flash)
 ----
 ====
