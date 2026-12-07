@@ -201,7 +201,7 @@ You should see an output similar to:
 +
 ----
 0x10005ced8c53092a
-0x10005ced8c53092a
+0x10005ced8c53092b
 ----
 
 . Verify that your initiator ports are online:
@@ -603,9 +603,12 @@ include::_include/nvme/ctrl-loss-tmo-default-off.adoc[]
 
 == Step 4: Optionally, modify the iopolicy in the udev rules
 
-Beginning with RHEL 10.1, the default iopolicy is queue-depth. 
+Changes to iopolicy for RHEL 10.x releases
 
-In RHEL 10.0, the default iopolicy is round-robin, but queue-depth is available as a configurable option. If you are using RHEL 10.0, you can change the iopolicy to queue-depth by modifying the udev rules file.
+* Beginning with RHEL 10.1, the default iopolicy is `queue-depth`. 
+* In RHEL 10.0, the default iopolicy is round-robin, but queue-depth is available as a configurable option. 
+
+If you are using RHEL 10.0, you can change the iopolicy to queue-depth by modifying the udev rules file.
 
 .Steps
 
