@@ -59,19 +59,20 @@ $systemctl status iscsid
 ====
 ----
 ● iscsid.service - Open-iSCSI
-     Loaded: loaded (/usr/lib/systemd/system/iscsid.service; enabled; preset: disabled)
-     Active: active (running) since Tue 2026-4-18 11:36:21 EST; 1 weeks 1 day ago
+     Loaded: loaded (/usr/lib/systemd/system/iscsid.service; disabled; preset: disabled)
+     Active: active (running) since Tue 2026-11-03 00:48:03 EST; 3h 35min ago
+ Invocation: 315a87e5d2db45fda43118d7f5aa72f5
 TriggeredBy: ● iscsid.socket
        Docs: man:iscsid(8)
              man:iscsiuio(8)
              man:iscsiadm(8)
-   Main PID: 2263 (iscsid)
+   Main PID: 2687 (iscsid)
      Status: "Ready to process requests"
-      Tasks: 1 (limit: 816061)
-     Memory: 18.5M
-        CPU: 14.480s
+      Tasks: 1 (limit: 818046)
+     Memory: 8.6M (peak: 13M)
+        CPU: 324ms
      CGroup: /system.slice/iscsid.service
-             └─2263 /usr/sbin/iscsid -f -d2
+             └─2687 /usr/sbin/iscsid -f
 ----
 ====
 

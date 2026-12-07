@@ -41,7 +41,7 @@ uname -r
 Example RHEL kernel version:
 +
 ----
-6.12.0-211.7.3.el10_2.x86_64
+6.12.0-264.14.1.el10_3.x86_64
 ----
 . Install the `nvme-cli` package:
 +
@@ -66,7 +66,7 @@ rpm -qa|grep libnvme
 The following example shows an `libnvme` package version:
 +
 ----
-libnvme-1.16.1-3.el10_2.x86_64
+libnvme-1.16.2-1.el10.x86_64
 ----
 
 . On the host, check the hostnqn string at `/etc/nvme/hostnqn`:
@@ -79,7 +79,7 @@ cat /etc/nvme/hostnqn
 The following example shows a `hostnqn` value:
 +
 ----
-nqn.2014-08.org.nvmexpress:uuid:4c4cxxxx-0056-xxxx-8048-c7cxxxx25633
+nqn.2014-08.org.nvmexpress:uuid:4c4c4544-0056-5410-8048-c7c04f425633
 ----
 
 . On the ONTAP system, verify that the `hostnqn` string matches the `hostnqn` string for the corresponding subsystem on the ONTAP storage system:
@@ -163,8 +163,8 @@ cat /sys/class/scsi_host/host*/fwrev
 The command returns the firmware versions:
 +
 ----
-14.4.731.5, sli-4:6:d
-14.4.731.5, sli-4:6:d
+14.4.731.21, sli-4:6:d
+14.4.731.21, sli-4:6:d
 ----
 
 .. Display the inbox driver version:
@@ -232,11 +232,11 @@ cat /sys/class/scsi_host/host*/nvme_info
 ----
 NVME Initiator Enabled
 XRI Dist lpfc0 Total 6144 IO 5894 ELS 250
-NVME LPORT lpfc0 WWPN x10005ced8c53092a WWNN x20005ced8c53092a DID x081e00 ONLINE
-NVME RPORT       WWPN x2048d039eac0cc5b WWNN x2047d039eac0cc5b DID x08260e TARGET DISCSRVC ONLINE
-NVME RPORT       WWPN x2049d039eac0cc5b WWNN x2047d039eac0cc5b DID x082207 TARGET DISCSRVC ONLINE
-NVME RPORT       WWPN x2008d039eac0cc5b WWNN x2007d039eac0cc5b DID x082204 TARGET DISCSRVC ONLINE
-NVME RPORT       WWPN x2009d039eac0cc5b WWNN x2007d039eac0cc5b DID x08260a TARGET DISCSRVC ONLINE
+NVME LPORT lpfc0 WWPN x10005ced8c53092a WWNN x20005ced8c53092a DID x081e00 *ONLINE*
+NVME RPORT       WWPN x2048d039eac0cc5b WWNN x2047d039eac0cc5b DID x08260e *TARGET DISCSRVC ONLINE*
+NVME RPORT       WWPN x2049d039eac0cc5b WWNN x2047d039eac0cc5b DID x082207 *TARGET DISCSRVC ONLINE*
+NVME RPORT       WWPN x2008d039eac0cc5b WWNN x2007d039eac0cc5b DID x082204 *TARGET DISCSRVC ONLINE*
+NVME RPORT       WWPN x2009d039eac0cc5b WWNN x2007d039eac0cc5b DID x08260a *TARGET DISCSRVC ONLINE*
 
 
 NVME Statistics
@@ -249,12 +249,12 @@ Total FCP Cmpl 00000000009d936f Issue 00000000009d93d6 OutIO 0000000000000067
 
 NVME Initiator Enabled
 XRI Dist lpfc1 Total 6144 IO 5894 ELS 250
-NVME LPORT lpfc1 WWPN x10005ced8c53092b WWNN x20005ced8c53092b DID x031f00 ONLINE
-NVME RPORT       WWPN x204bd039eac0cc5b WWNN x2047d039eac0cc5b DID x03250e TARGET DISCSRVC ONLINE
-NVME RPORT       WWPN x204ed039eac0cc5b WWNN x2047d039eac0cc5b DID x03260e TARGET DISCSRVC ONLINE
-NVME RPORT       WWPN x200ad039eac0cc5b WWNN x2007d039eac0cc5b DID x032504 TARGET DISCSRVC ONLINE
+NVME LPORT lpfc1 WWPN x10005ced8c53092b WWNN x20005ced8c53092b DID x031f00 *ONLINE*
+NVME RPORT       WWPN x204bd039eac0cc5b WWNN x2047d039eac0cc5b DID x03250e *TARGET DISCSRVC ONLINE*
+NVME RPORT       WWPN x204ed039eac0cc5b WWNN x2047d039eac0cc5b DID x03260e *TARGET DISCSRVC ONLINE*
+NVME RPORT       WWPN x200ad039eac0cc5b WWNN x2007d039eac0cc5b DID x032504 *TARGET DISCSRVC ONLINE*
 NVME RPORT       WWPN x200bd039eac0cc5b WWNN x2007d039eac0cc5b DID 
-x03260a TARGET DISCSRVC ONLINE 
+x03260a TARGET DISCSRVC *ONLINE* 
 NVME Statistics
 LS: Xmt 0000000e21 Cmpl 0000000e21 Abort 00000000
 LS XMIT: Err 00000000  CMPL: xb 00000000 Err 00000000
@@ -283,8 +283,8 @@ cat /sys/class/fc_host/host*/symbolic_name
 The following example shows driver and firmware versions:
 +
 ----
-QLE2872 FW:v9.15.06 DVR:v10.02.10.100-k-debug
-QLE2872 FW:v9.15.06 DVR:v10.02.10.100-k-debug
+QLE2872 FW:v9.15.17 DVR:v10.02.10.100-k
+QLE2872 FW:v9.15.17 DVR:v10.02.10.100-k
 ----
 
 . Verify that `ql2xnvmeenable` is set. This enables the Marvell adapter to function as an NVMe/FC initiator:
