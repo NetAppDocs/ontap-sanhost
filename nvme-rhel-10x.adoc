@@ -624,6 +624,8 @@ vi /usr/lib/udev/rules.d/71-nvmf-netapp.rules
 ----
 
 . Find the line that sets iopolicy for the NetApp ONTAP Controller:
+
++
 [role="tabbed-block"]
 =====
 .RHEL 10.1 and later
@@ -637,7 +639,7 @@ ACTION=="add", SUBSYSTEM=="nvme-subsystem", ATTR{subsystype}=="nvm", ATTR{model}
 ----
 =====
 +
-NOTE: The default iopolicy for RHEL 9.7 and later is `queue-depth`. The default iopolicy for RHEL 9.6 and earlier is `round-robin`.
+NOTE: The default iopolicy for RHEL 10.1 and later is `queue-depth`. The default iopolicy for RHEL 10.0 is `round-robin`.
 
 . Modify the rule:
 +
