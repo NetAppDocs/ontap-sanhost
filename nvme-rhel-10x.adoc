@@ -608,8 +608,6 @@ Changes to iopolicy for RHEL 10.x releases
 * Beginning with RHEL 10.1, the default iopolicy is `queue-depth`. 
 * In RHEL 10.0, the default iopolicy is round-robin, but queue-depth is available as a configurable option. 
 
-If you are using RHEL 10.0, you can change the iopolicy to queue-depth by modifying the udev rules file.
-
 .Steps
 
 . Open the udev rules file in a text editor with root privileges:
@@ -625,18 +623,41 @@ You should see the following output:
 vi /usr/lib/udev/rules.d/71-nvmf-netapp.rules
 ----
 
-. Find the line that sets iopolicy for the NetApp ONTAP Controller, as shown in the following example rule:
-+
+. Find the line that sets iopolicy for the NetApp ONTAP Controller:
+[role="tabbed-block"]
+=====
+.RHEL 10.1 and later
+----
+ACTION=="add", SUBSYSTEM=="nvme-subsystem", ATTR{subsystype}=="nvm",
+ATTR{model}=="NetApp ONTAP Controller", ATTR{iopolicy}="queue-depth"
+----
+.RHEL 10.0
 ----
 ACTION=="add", SUBSYSTEM=="nvme-subsystem", ATTR{subsystype}=="nvm", ATTR{model}=="NetApp ONTAP Controller", ATTR{iopolicy}="round-robin"
 ----
-
-. Modify the rule so that `round-robin` becomes `queue-depth`:
+=====
 +
-[source,cli]
+NOTE: The default iopolicy for RHEL 9.7 and later is `queue-depth`. The default iopolicy for RHEL 9.6 and earlier is `round-robin`.
+
+. Modify the rule:
++
+[role="tabbed-block"]
+=====
+.RHEL 10.1 and later
+--
+Change `queue-depth` to `round-robin`:
+----
+ACTION=="add", SUBSYSTEM=="nvme-subsystem", ATTR{subsystype}=="nvm", ATTR{model}=="NetApp ONTAP Controller", ATTR{iopolicy}="round-robin"
+----
+--
+.RHEL 10.0
+--
+Change `round-robin` to `queue-depth`:
 ----
 ACTION=="add", SUBSYSTEM=="nvme-subsystem", ATTR{subsystype}=="nvm", ATTR{model}=="NetApp ONTAP Controller", ATTR{iopolicy}="queue-depth"
 ----
+--
+=====
 
 . Reload the udev rules and apply the changes:
 +
@@ -756,10 +777,18 @@ cat /sys/class/nvme-subsystem/nvme-subsys*/iopolicy
 +
 You should see the following output:
 +
+[role="tabbed-block"]
+=====
+.RHEL 10.1 and later
 ----
 queue-depth
-queue-depth
 ----
+.RHEL 10.0
+[%collapsible]
+----
+round-robin
+----
+=====
 
 . Verify that the namespaces are created and correctly discovered on the host:
 +
@@ -788,17 +817,15 @@ Namespace  Usage                      Format           FW Rev
 ----
 nvme list-subsys /dev/<controller_ID>
 ----
-+
-NOTE: Beginning with ONTAP 9.16.1, NVMe/FC and NVMe/TCP report all optimized paths on ASA r2 systems. 
 + 
 [role="tabbed-block"]
 =====
 
 .NVMe/FC 
 --
-This following example outputs show a namespace hosted on a two-node ONTAP controller for AFF, FAS, and ASA systems and ASA r2 system with NVMe/FC.
+This following example outputs show a namespace hosted on a two-node ONTAP controller for AFF, FAS, and ASA systems and ASA system with NVMe/FC.
 
-.Show AFF, FAS, and ASA example output
+.Show AFF, FAS, and ASA (active-active-scsi-only) example output
 [%collapsible]
 ====
 [subs=+quotes]
@@ -813,7 +840,7 @@ hostnqn=nqn.2014-08.org.nvmexpress:uuid:4c4c4544-0056-5410-8048-c7c04f425633
 ----
 ====
 
-.Show ASA r2 example output
+.Show ASA (active-active) example output
 [%collapsible]
 ====
 [subs=+quotes]
@@ -833,7 +860,7 @@ hostnqn=nqn.2014-08.org.nvmexpress:uuid:d3b581b4-c975-11e6-8425-0894ef31a074
 --
 This following example outputs show a namespace hosted on a two-node ONTAP controller for AFF, FAS, and ASA systems and ASA r2 systems with NVMe/TCP.
 
-.Show AFF, FAS, and ASA example output
+.Show AFF, FAS, and ASA (active-active-scsi-only) example output
 [%collapsible]
 ====
 [subs=+quotes]
@@ -848,7 +875,7 @@ nvme-subsys4 - NQN=nqn.1992-08.com.netapp:sn.64e65e6caae711ef9668d039ea951c46:su
 ----
 ====
 
-.Show ASA r2 example output
+.Show ASA (active-active) example output
 [%collapsible]
 ====
 [subs=+quotes]
