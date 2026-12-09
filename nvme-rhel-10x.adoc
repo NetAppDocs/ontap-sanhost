@@ -603,10 +603,10 @@ include::_include/nvme/ctrl-loss-tmo-default-off.adoc[]
 
 == Step 4: Optionally, modify the iopolicy in the udev rules
 
-Changes to iopolicy for RHEL 10.x releases
+The default iopolicy depends on the RHEL 10.x release:
 
 * Beginning with RHEL 10.1, the default iopolicy is `queue-depth`. 
-* In RHEL 10.0, the default iopolicy is round-robin, but queue-depth is available as a configurable option. 
+* In RHEL 10.0, the default iopolicy is `round-robin`, but `queue-depth` is available as a configurable option. 
 
 .Steps
 
@@ -786,7 +786,6 @@ You should see the following output:
 queue-depth
 ----
 .RHEL 10.0
-[%collapsible]
 ----
 round-robin
 ----
