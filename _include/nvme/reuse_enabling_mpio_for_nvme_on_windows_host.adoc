@@ -18,7 +18,7 @@ MPIO becomes aware of the NVMe devices, which are visible under disk management.
 * RetryInterval: *1*
 * PDORemovedPeriod: *130*
 +
-. Select the MPIO Policy *Round Robin with Subset*.
+. Select the MPIO Policy *Least Queue Depth*.
 . Change the registry values:
 +
 ----
