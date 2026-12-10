@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: nvme-windows-2019.html
 keywords: nvme, windows, enterprise
-summary: You can configure NVMe over Fibre Channel (NVMe/FC) on hosts running Windows Server 2019 for operation with ONTAP LUNs.
+summary: You can configure NVMe over Fibre Channel (NVMe/FC) on hosts running Windows Server 2019 for operation with ONTAP namespaces.
 ---
 = Configure Windows Server 2019 with NVMe/FC for ONTAP storage
 :hardbreaks:
@@ -13,7 +13,7 @@ summary: You can configure NVMe over Fibre Channel (NVMe/FC) on hosts running Wi
 :imagesdir: ./media/
 
 [.lead]
-You can configure NVMe over Fibre Channel (NVMe/FC) on hosts running Windows Server 2019 for operation with ONTAP LUNs..
+You can configure NVMe over Fibre Channel (NVMe/FC) on hosts running Windows Server 2019 for operation with ONTAP namespaces.
 
 .About this task
 You can use the following support with the NVMe/FC host configuration for Windows 2019. You should also review the known limitations before starting the configuration process.
