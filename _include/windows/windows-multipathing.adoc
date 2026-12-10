@@ -48,7 +48,7 @@ Depending on your SAN configuration, the host uses ASA, AFF, or FAS configuratio
 +
 The following example outputs show the correct settings for ONTAP LUNs for an ASA, AFF, or FAS configuration.
 +
-NOTE: The recommended MPIO policy is Round Robin with Subset.
+NOTE: The recommended MPIO policy is Least Queue Depth.
 +
 [role="tabbed-block"]
 =====
@@ -62,7 +62,7 @@ An ASA configuration should have one group of Active/Optimized paths with single
 ----
 C:\TOOLS>mpclaim -s -d 13
 
-MPIO Disk13: 04 Paths, Round Robin with Subset, Symmetric Access
+MPIO Disk13: 04 Paths, Least Queue Depth, Symmetric Access
     Controlling DSM: Microsoft DSM
     SN: 600A09803831397A545D586E362D2F54
     Supported Load Balance Policies: FOO RR RRWS LQD WP LB
@@ -100,7 +100,7 @@ An AFF or FAS configuration should have two groups of paths with different prior
 ----
 C:\Windows\system32>mpclaim -s -d 0
 
-MPIO Disk0: 04 Paths, Round Robin with Subset, Implicit Only
+MPIO Disk0: 04 Paths, Least Queue Depth, Implicit Only
     Controlling DSM: Microsoft DSM
     SN: 600A0980383136724D5D546931437933
     Supported Load Balance Policies: FOO RRWS LQD WP LB

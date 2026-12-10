@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: nvme-windows-2025.html
 keywords: nvme, windows, enterprise
-summary: NVMe/FC Host Configuration for Windows Server 2025 with ONTAP.
+summary: NVMe/FC Host Configuration for Windows Server 2025 with ONTAP namespaces.
 ---
 = Configure Windows Server 2025 with NVMe/FC for ONTAP
 :hardbreaks:
@@ -13,7 +13,7 @@ summary: NVMe/FC Host Configuration for Windows Server 2025 with ONTAP.
 :imagesdir: ./media/
 
 [.lead]
-You can configure NVMe over Fibre Channel (NVMe/FC) on hosts running Windows Server 2025 for operation with ONTAP LUNs.
+You can configure NVMe over Fibre Channel (NVMe/FC) on hosts running Windows Server 2025 for operation with ONTAP namespaces.
 
 .About this task
 You can use the following support with the NVMe/FC host configuration for Windows 2025. You should also review the known limitations before starting the configuration process.
